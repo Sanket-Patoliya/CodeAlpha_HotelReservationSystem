@@ -28,7 +28,22 @@ api.interceptors.request.use(
 )
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (response.data && typeof response.data === 'object' && 'success' in response.data && 'data' in response.data) {
+      const dataPayload = response.data.data;
+      if (dataPayload && typeof dataPayload === 'object' && 'content' in dataPayload && Array.isArray((dataPayload as any).content)) {
+        return {
+          ...response,
+          data: (dataPayload as any).content
+        };
+      }
+      return {
+        ...response,
+        data: dataPayload
+      };
+    }
+    return response;
+  },
   (error) => {
     if (error.response?.status === 401 && !error.config?.url?.includes('/auth/')) {
       useAuthStore.getState().logout()

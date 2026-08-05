@@ -22,7 +22,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.staynest.exception.ErrorResponse;
+import com.staynest.response.ApiResponse;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
 import java.time.LocalDateTime;
@@ -83,14 +83,11 @@ public class SecurityConfig {
     @Bean
     public AuthenticationEntryPoint authenticationEntryPoint() {
         ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
         return (request, response, authException) -> {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-            ErrorResponse body = new ErrorResponse(
-                    HttpServletResponse.SC_UNAUTHORIZED,
-                    "Please log in to continue",
-                    LocalDateTime.now()
-            );
+            ApiResponse<Void> body = ApiResponse.error("Please log in to continue", HttpServletResponse.SC_UNAUTHORIZED);
             mapper.writeValue(response.getOutputStream(), body);
         };
     }
