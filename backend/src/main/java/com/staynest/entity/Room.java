@@ -1,7 +1,7 @@
 package com.staynest.entity;
 
-import com.staynest.entity.enums.RoomStatus;
-import com.staynest.entity.enums.RoomType;
+import com.staynest.enums.RoomStatus;
+import com.staynest.enums.RoomType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

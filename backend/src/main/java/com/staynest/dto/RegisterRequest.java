@@ -1,6 +1,6 @@
 package com.staynest.dto;
 
-import com.staynest.entity.enums.Role;
+import com.staynest.enums.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

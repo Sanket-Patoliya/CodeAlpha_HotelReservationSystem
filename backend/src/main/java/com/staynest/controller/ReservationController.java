@@ -2,7 +2,7 @@ package com.staynest.controller;
 
 import com.staynest.dto.ReservationDetailDto;
 import com.staynest.dto.ReservationDto;
-import com.staynest.entity.enums.ReservationStatus;
+import com.staynest.enums.ReservationStatus;
 import com.staynest.security.SecurityUtils;
 import com.staynest.service.ReservationService;
 import lombok.RequiredArgsConstructor;
@@ -29,27 +29,22 @@ public class ReservationController {
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<ReservationDto>> getReservationsByUserId(@PathVariable Long userId) {
         Long currentUserId = SecurityUtils.getCurrentUser().getUser().getId();
-        if (!SecurityUtils.isAdmin() && !currentUserId.equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        }
-        return ResponseEntity.ok(reservationService.getReservationsByUserId(userId));
+        boolean isAdmin = SecurityUtils.isAdmin();
+        return ResponseEntity.ok(reservationService.getReservationsByUserId(userId, currentUserId, isAdmin));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ReservationDto> getReservationById(@PathVariable Long id) {
         Long currentUserId = SecurityUtils.getCurrentUser().getUser().getId();
-        ReservationDto dto = reservationService.getReservationById(id);
-        if (!SecurityUtils.isAdmin() && !dto.getUserId().equals(currentUserId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        }
-        return ResponseEntity.ok(dto);
+        boolean isAdmin = SecurityUtils.isAdmin();
+        return ResponseEntity.ok(reservationService.getReservationById(id, currentUserId, isAdmin));
     }
 
     @GetMapping("/{id}/details")
     public ResponseEntity<ReservationDetailDto> getReservationDetails(@PathVariable Long id) {
         Long userId = SecurityUtils.getCurrentUser().getUser().getId();
-        return ResponseEntity.ok(
-                reservationService.getReservationDetail(id, userId, SecurityUtils.isAdmin()));
+        boolean isAdmin = SecurityUtils.isAdmin();
+        return ResponseEntity.ok(reservationService.getReservationDetail(id, userId, isAdmin));
     }
 
     @PostMapping("/book/user/{userId}/room/{roomId}")
@@ -58,19 +53,17 @@ public class ReservationController {
             @PathVariable Long roomId,
             @RequestBody ReservationDto reservationDto) {
         Long currentUserId = SecurityUtils.getCurrentUser().getUser().getId();
-        if (!currentUserId.equals(userId) && !SecurityUtils.isAdmin()) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        }
+        boolean isAdmin = SecurityUtils.isAdmin();
         return new ResponseEntity<>(
-                reservationService.createReservation(userId, roomId, reservationDto),
+                reservationService.createReservation(userId, roomId, reservationDto, currentUserId, isAdmin),
                 HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}/cancel")
     public ResponseEntity<ReservationDetailDto> cancelReservation(@PathVariable Long id) {
         Long userId = SecurityUtils.getCurrentUser().getUser().getId();
-        return ResponseEntity.ok(
-                reservationService.cancelReservation(id, userId, SecurityUtils.isAdmin()));
+        boolean isAdmin = SecurityUtils.isAdmin();
+        return ResponseEntity.ok(reservationService.cancelReservation(id, userId, isAdmin));
     }
 
     @PutMapping("/{id}/status")

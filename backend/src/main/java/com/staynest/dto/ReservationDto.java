@@ -1,6 +1,7 @@
 package com.staynest.dto;
 
-import com.staynest.entity.enums.ReservationStatus;
+import com.staynest.enums.ReservationStatus;
+import com.staynest.enums.RoomType;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -20,5 +21,5 @@ public class ReservationDto {
 
     private String hotelName;
     private String hotelCity;
-    private com.staynest.entity.enums.RoomType roomType;
+    private RoomType roomType;
 }

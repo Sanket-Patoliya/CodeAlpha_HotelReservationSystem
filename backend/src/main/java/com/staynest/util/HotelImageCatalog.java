@@ -1,4 +1,4 @@
-package com.staynest.config;
+package com.staynest.util;
 
 import java.util.List;
 import java.util.Map;

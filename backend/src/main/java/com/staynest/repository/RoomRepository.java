@@ -1,8 +1,8 @@
 package com.staynest.repository;
 
 import com.staynest.entity.Room;
-import com.staynest.entity.enums.RoomStatus;
-import com.staynest.entity.enums.RoomType;
+import com.staynest.enums.RoomStatus;
+import com.staynest.enums.RoomType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

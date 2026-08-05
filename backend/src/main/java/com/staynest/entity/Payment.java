@@ -1,7 +1,7 @@
 package com.staynest.entity;
 
-import com.staynest.entity.enums.PaymentMethod;
-import com.staynest.entity.enums.PaymentStatus;
+import com.staynest.enums.PaymentMethod;
+import com.staynest.enums.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

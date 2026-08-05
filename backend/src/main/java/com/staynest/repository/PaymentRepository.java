@@ -9,5 +9,4 @@ import java.util.Optional;
 @Repository
 public interface PaymentRepository extends JpaRepository<Payment, Long> {
     Optional<Payment> findByReservationId(Long reservationId);
-    Optional<Payment> findByTransactionId(String transactionId);
 }

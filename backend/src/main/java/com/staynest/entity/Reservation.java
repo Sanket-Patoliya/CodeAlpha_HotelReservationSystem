@@ -1,6 +1,6 @@
 package com.staynest.entity;
 
-import com.staynest.entity.enums.ReservationStatus;
+import com.staynest.enums.ReservationStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

@@ -1,4 +1,4 @@
-package com.staynest.storage;
+package com.staynest.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

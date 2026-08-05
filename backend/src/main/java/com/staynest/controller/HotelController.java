@@ -1,7 +1,7 @@
 package com.staynest.controller;
 
 import com.staynest.dto.HotelDto;
-import com.staynest.entity.enums.RoomType;
+import com.staynest.enums.RoomType;
 import com.staynest.service.HotelService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

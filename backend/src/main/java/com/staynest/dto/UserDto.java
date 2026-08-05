@@ -2,7 +2,7 @@ package com.staynest.dto;
 
 import lombok.Builder;
 import lombok.Data;
-import com.staynest.entity.enums.Role;
+import com.staynest.enums.Role;
 
 @Data
 @Builder

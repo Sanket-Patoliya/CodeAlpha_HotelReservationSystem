@@ -1,7 +1,7 @@
 package com.staynest.dto;
 
-import com.staynest.entity.enums.RoomStatus;
-import com.staynest.entity.enums.RoomType;
+import com.staynest.enums.RoomStatus;
+import com.staynest.enums.RoomType;
 import lombok.Data;
 
 import java.math.BigDecimal;

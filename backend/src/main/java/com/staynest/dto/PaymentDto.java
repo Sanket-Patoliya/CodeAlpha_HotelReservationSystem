@@ -1,7 +1,7 @@
 package com.staynest.dto;
 
-import com.staynest.entity.enums.PaymentMethod;
-import com.staynest.entity.enums.PaymentStatus;
+import com.staynest.enums.PaymentMethod;
+import com.staynest.enums.PaymentStatus;
 import lombok.Data;
 
 import java.math.BigDecimal;

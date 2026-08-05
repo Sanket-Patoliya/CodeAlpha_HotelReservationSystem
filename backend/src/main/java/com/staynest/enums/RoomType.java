@@ -1,4 +1,4 @@
-package com.staynest.entity.enums;
+package com.staynest.enums;
 
 public enum RoomType {
     STANDARD,
